@@ -1,24 +1,24 @@
 services:
   # Ollama service for LLM inference (optional - can use host Ollama instead)
-  ollama:
-    image: ollama/ollama:latest
-    container_name: rag-ollama
-    ports:
-      - "11434:11434"
-    volumes:
-      - ollama_data:/root/.ollama
-    environment:
-      - OLLAMA_HOST=0.0.0.0
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-    restart: unless-stopped
-    networks:
-      - rag-network
-    profiles:
-      - with-ollama  # Optional service - enable with --profile with-ollama
+  #ollama:
+   # image: ollama/ollama:latest
+    #container_name: rag-ollama
+    #ports:
+     # - "11434:11434"
+   # volumes:
+    #  - ollama_data:/root/.ollama
+    #environment:
+     # - OLLAMA_HOST=0.0.0.0
+    #healthcheck:
+     # test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      #interval: 30s
+      #timeout: 10s
+      #retries: 3
+    #restart: unless-stopped
+    #networks:
+     # - rag-network
+    #profiles:
+     # - with-ollama  # Optional service - enable with --profile with-ollama
 
   # RAG API server
   rag-api:
@@ -30,7 +30,7 @@ services:
       - "8001:8001"
     environment:
       # Use host Ollama by default, or containerized Ollama if enabled
-      - OLLAMA_HOST=${OLLAMA_HOST:-http://host.docker.internal:11434}
+      - OLLAMA_HOST=http://192.168.0.97:11434
       - NODE_ENV=production
     volumes:
       - ./lancedb:/app/lancedb
@@ -56,7 +56,7 @@ services:
     environment:
       - NODE_ENV=production
       - RAG_API_URL=http://rag-api:8001
-      - OLLAMA_HOST=${OLLAMA_HOST:-http://172.18.0.1:11434}
+      - OLLAMA_HOST=http://192.168.0.97:11434
     volumes:
       - ./backend:/app/backend
       - ./shared_uploads:/app/shared_uploads

@@ -10,11 +10,11 @@ echo "============================"
 
 # Function to check if local Ollama is running
 check_local_ollama() {
-    if curl -s http://localhost:11434/api/tags >/dev/null 2>&1; then
-        echo "✅ Local Ollama detected on port 11434"
+    if curl -s http://http://192.168.0.97:11434/api/tags >/dev/null 2>&1; then
+        echo "✅ Ollama detected on port http://192.168.0.97:11434"
         return 0
     else
-        echo "❌ No local Ollama detected on port 11434"
+        echo "❌ No Ollama detected on port http://192.168.0.97:11434"
         return 1
     fi
 }
@@ -32,7 +32,7 @@ start_with_local_ollama() {
     echo "📱 Frontend: http://localhost:3000"
     echo "🔧 Backend API: http://localhost:8000"
     echo "🧠 RAG API: http://localhost:8001"
-    echo "🤖 Ollama: http://localhost:11434 (local)"
+    echo "🤖 Ollama: http://192.168.0.97:11434 (local)"
     echo ""
     echo "📊 Check container status: docker compose ps"
     echo "📝 View logs: docker compose logs -f"
@@ -44,7 +44,7 @@ start_with_container_ollama() {
     echo "🚀 Starting LocalGPT containers (including Ollama container)..."
     
     # Set environment variable for containerized Ollama
-    export OLLAMA_HOST=http://ollama:11434
+    export OLLAMA_HOST=http://192.168.0.97:11434
     
     # Start all services including Ollama
     docker compose --profile with-ollama up --build -d
@@ -54,7 +54,7 @@ start_with_container_ollama() {
     echo "📱 Frontend: http://localhost:3000"
     echo "🔧 Backend API: http://localhost:8000"
     echo "🧠 RAG API: http://localhost:8001"
-    echo "🤖 Ollama: http://localhost:11434 (containerized)"
+    echo "🤖 Ollama: http://192.168.0.97:11434 (containerized)"
     echo ""
     echo "⏳ Note: First startup may take longer as Ollama container initializes"
     echo "📊 Check container status: docker compose --profile with-ollama ps"

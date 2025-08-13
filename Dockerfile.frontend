@@ -19,7 +19,7 @@ COPY eslint.config.mjs ./
 # Build the application (skip linting for Docker)
 ENV NEXT_LINT=false
 RUN npm run build
-
+RUN apk add --no-cache curl
 # Expose port
 EXPOSE 3000
 
