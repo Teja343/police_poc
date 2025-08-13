@@ -170,9 +170,9 @@ class ChatAPI {
   async getSession(sessionId: string): Promise<{ session: ChatSession; messages: ChatMessage[] }> {
     try {
       const response = await fetch(`${API_BASE_URL}/sessions/${sessionId}`);
-      if (!response.ok) {
-        throw new Error(`Failed to get session: ${response.status}`);
-      }
+      // if (!response.ok) {
+      //   throw new Error(`Failed to get session: ${response.status}`);
+      // }
       return await response.json();
     } catch (error) {
       console.error('Get session failed:', error);

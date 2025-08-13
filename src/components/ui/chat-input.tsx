@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { useState, useRef } from "react"
-import { ArrowUp, Settings as SettingsIcon, Plus, X, FileText } from "lucide-react"
+import { ArrowUp, Settings as SettingsIcon, X, FileText } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { AttachedFile } from "@/lib/types"
 
@@ -45,7 +45,6 @@ export function ChatInput({
       await onSendMessage(messageToSend, filesToSend)
     } catch (error) {
       console.error("Failed to send message:", error)
-      // Restore message and files on error
       setMessage(messageToSend)
       setAttachedFiles(filesToSend)
     } finally {
@@ -62,17 +61,11 @@ export function ChatInput({
 
   const handleInput = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setMessage(e.target.value)
-    
-    // Auto-resize textarea
     const textarea = textareaRef.current
     if (textarea) {
       textarea.style.height = 'auto'
       textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px'
     }
-  }
-
-  const handleFileAttach = () => {
-    fileInputRef.current?.click()
   }
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -82,26 +75,21 @@ export function ChatInput({
     const newFiles: AttachedFile[] = []
     for (let i = 0; i < files.length; i++) {
       const file = files[i]
-      console.log('🔧 Frontend: File selected:', {
-        name: file.name,
-        size: file.size,
-        type: file.type,
-        lastModified: file.lastModified
-      });
-      
-      if (file.type === 'application/pdf' || 
-          file.type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' ||
-          file.type === 'application/msword' ||
-          file.type === 'text/html' ||
-          file.type === 'text/markdown' ||
-          file.type === 'text/plain' ||
-          file.name.toLowerCase().endsWith('.pdf') ||
-          file.name.toLowerCase().endsWith('.docx') ||
-          file.name.toLowerCase().endsWith('.doc') ||
-          file.name.toLowerCase().endsWith('.html') ||
-          file.name.toLowerCase().endsWith('.htm') ||
-          file.name.toLowerCase().endsWith('.md') ||
-          file.name.toLowerCase().endsWith('.txt')) {
+      if (
+        file.type === 'application/pdf' || 
+        file.type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' ||
+        file.type === 'application/msword' ||
+        file.type === 'text/html' ||
+        file.type === 'text/markdown' ||
+        file.type === 'text/plain' ||
+        file.name.toLowerCase().endsWith('.pdf') ||
+        file.name.toLowerCase().endsWith('.docx') ||
+        file.name.toLowerCase().endsWith('.doc') ||
+        file.name.toLowerCase().endsWith('.html') ||
+        file.name.toLowerCase().endsWith('.htm') ||
+        file.name.toLowerCase().endsWith('.md') ||
+        file.name.toLowerCase().endsWith('.txt')
+      ) {
         newFiles.push({
           id: crypto.randomUUID(),
           name: file.name,
@@ -109,14 +97,10 @@ export function ChatInput({
           type: file.type,
           file: file,
         })
-      } else {
-        console.log('🔧 Frontend: File rejected - unsupported format:', file.type);
       }
     }
 
     setAttachedFiles(prev => [...prev, ...newFiles])
-    
-    // Reset the input
     if (fileInputRef.current) {
       fileInputRef.current.value = ''
     }
@@ -135,26 +119,28 @@ export function ChatInput({
   }
 
   return (
-    <div className={`border-t border-white/10 bg-black/60 backdrop-blur-sm p-4 ${className}`}>
+    <div className={` bg-white dark:bg-[#0d0d0d] p-4 ${className}`}>
       <form onSubmit={handleSubmit} className="max-w-4xl mx-auto">
-        {/* Attached Files Display */}
         {attachedFiles.length > 0 && (
           <div className="mb-3 space-y-2">
-            <div className="text-sm text-gray-400 font-medium">Attached Files:</div>
+            <div className="text-sm text-gray-700 dark:text-gray-300 font-medium">Attached Files:</div>
             <div className="space-y-2">
               {attachedFiles.map((file) => (
-                <div key={file.id} className="flex items-center gap-3 bg-gray-800 rounded-lg p-3">
-                  <FileText className="w-5 h-5 text-red-400" />
+                <div
+                  key={file.id}
+                  className="flex items-center gap-3 bg-gray-100 dark:bg-[#1a1a1a] rounded-lg p-3 border border-gray-300 dark:border-gray-700"
+                >
+                  <FileText className="w-5 h-5 text-red-500 dark:text-red-400" />
                   <div className="flex-1 min-w-0">
-                    <div className="text-sm text-white truncate">{file.name}</div>
-                    <div className="text-xs text-gray-400">{formatFileSize(file.size)}</div>
+                    <div className="text-sm text-gray-800 dark:text-gray-200 truncate">{file.name}</div>
+                    <div className="text-xs text-gray-500">{formatFileSize(file.size)}</div>
                   </div>
                   <button
                     type="button"
                     onClick={() => removeFile(file.id)}
-                    className="p-1 hover:bg-gray-700 rounded transition-colors"
+                    className="p-1 hover:bg-gray-200 dark:hover:bg-gray-800 rounded transition-colors"
                   >
-                    <X className="w-4 h-4 text-gray-400 hover:text-white" />
+                    <X className="w-4 h-4 text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white" />
                   </button>
                 </div>
               ))}
@@ -162,11 +148,16 @@ export function ChatInput({
           </div>
         )}
 
-        <div className="bg-white/5 backdrop-blur border border-white/10 rounded-2xl px-5 pt-4 pb-3 space-y-2">
-          {/* Hidden file input (kept for future use) */}
-          <input ref={fileInputRef} type="file" accept=".pdf,.docx,.doc,.html,.htm,.md,.txt" multiple onChange={handleFileChange} className="hidden" />
+        <div className="bg-gray-100 dark:bg-[#1a1a1a] border border-gray-300 dark:border-gray-700 rounded-2xl px-5 pt-4 pb-3 space-y-2">
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".pdf,.docx,.doc,.html,.htm,.md,.txt"
+            multiple
+            onChange={handleFileChange}
+            className="hidden"
+          />
 
-          {/* Textarea */}
           <textarea
             ref={textareaRef}
             value={message}
@@ -175,18 +166,17 @@ export function ChatInput({
             placeholder={attachedFiles.length > 0 ? "Ask questions about your attached files..." : placeholder}
             disabled={disabled || isLoading}
             rows={1}
-            className="w-full bg-transparent border-none text-white placeholder-gray-400 resize-none overflow-y-hidden focus:outline-none focus:ring-0 disabled:opacity-50 disabled:cursor-not-allowed text-base"
+            className="w-full bg-transparent border-none text-gray-900 dark:text-gray-200 placeholder-gray-500 resize-none overflow-y-hidden focus:outline-none focus:ring-0 disabled:opacity-50 disabled:cursor-not-allowed text-base"
             style={{ maxHeight: '120px', minHeight: '44px' }}
           />
 
-          {/* Action row */}
           <div className="mt-1 flex items-center justify-between">
             <div className="flex items-center gap-4">
               <button
                 type="button"
-                onClick={()=>onOpenSettings && onOpenSettings()}
+                onClick={() => onOpenSettings && onOpenSettings()}
                 disabled={disabled || isLoading}
-                className="flex items-center gap-1 p-2 text-gray-400 hover:text-white hover:bg-gray-800 rounded-full transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex items-center gap-1 p-2 text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-800 rounded-full transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 title="Chat settings"
               >
                 <SettingsIcon className="w-5 h-5" />
@@ -198,10 +188,10 @@ export function ChatInput({
               type="submit"
               size="sm"
               disabled={(!message.trim() && attachedFiles.length === 0) || disabled || isLoading}
-              className="w-8 h-8 p-0 rounded-full bg-white hover:bg-gray-100 text-black disabled:bg-gray-600 disabled:text-gray-400"
+              className="w-8 h-8 p-0 rounded-full bg-[#0db4c7] hover:bg-[#0db4c7] text-white disabled:bg-gray-300 dark:disabled:bg-gray-700 disabled:text-gray-500"
             >
               {isLoading ? (
-                <div className="w-4 h-4 border-2 border-gray-400 border-t-transparent rounded-full animate-spin" />
+                <div className="w-4 h-4 border-2 border-gray-400 dark:border-gray-600 border-t-transparent rounded-full animate-spin" />
               ) : (
                 <ArrowUp className="w-4 h-4" />
               )}
@@ -211,4 +201,4 @@ export function ChatInput({
       </form>
     </div>
   )
-}    
+}

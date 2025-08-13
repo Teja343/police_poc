@@ -1,5 +1,5 @@
 "use client";
-import React from 'react';
+import React from "react";
 
 interface Props {
   checked: boolean;
@@ -10,11 +10,20 @@ export function GlassToggle({ checked, onChange }: Props) {
   return (
     <button
       onClick={() => onChange(!checked)}
-      className={`w-10 h-5 rounded-full transition relative ${checked ? 'bg-green-500/70' : 'bg-white/20'} font-sans`}
+      className={`
+        w-12 h-6 rounded-full relative 
+        ${checked ? "bg-green-500/70" : "bg-gray-200 dark:bg-gray-700/30"} 
+        transition-colors duration-200
+        flex items-center px-0.5
+      `}
     >
       <span
-        className={`absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white transition-transform ${checked ? 'translate-x-5' : ''}`}
+        className={`
+          bg-white w-5 h-5 rounded-full shadow-md 
+          transform transition-transform duration-200
+          ${checked ? "translate-x-6" : "translate-x-0"}
+        `}
       />
     </button>
   );
-} 
+}

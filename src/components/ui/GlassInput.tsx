@@ -5,7 +5,7 @@ export function GlassInput(props: InputHTMLAttributes<HTMLInputElement>) {
   return (
     <input
       {...props}
-      className={`w-full rounded bg-white/5 hover:bg-white/10 focus:bg-white/10 px-2 py-1 text-sm font-sans text-white outline-none focus:ring-2 focus:ring-white/20 transition ${props.className || ''}`}
+      className={`w-full border border-gray-500 rounded bg-white hover:bg-white focus:bg-white/10 px-2 py-1 text-sm font-sans text-gray-800 outline-none focus:ring-2 focus:ring-black/20 transition ${props.className || ''}`}
     />
   );
 } 

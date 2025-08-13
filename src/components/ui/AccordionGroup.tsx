@@ -9,7 +9,7 @@ interface Props {
 
 export function AccordionGroup({ title, children, defaultOpen }: Props) {
   return (
-    <details open={defaultOpen} className="border-t border-white/10 py-4 group">
+    <details open={defaultOpen} className="border-t border-gray-200 py-4 group">
       <summary className="cursor-pointer select-none list-none text-xs uppercase tracking-wide text-gray-400 mb-3 flex items-center gap-2">
         {title}
         <svg

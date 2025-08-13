@@ -10,7 +10,7 @@ export function LandingMenu({ onSelect }: Props) {
   const Tile = ({ label, mode, icon }: { label: string; mode: Props["onSelect"] extends (m: infer U)=>void ? U: never; icon: React.ReactNode;}) => (
     <button
       onClick={() => onSelect(mode)}
-      className="w-56 h-44 rounded-xl bg-white/5 backdrop-blur border border-white/10 hover:border-white/30 text-white flex flex-col items-center justify-center gap-2 transition"
+      className="w-56 h-44 rounded-xl bg-white backdrop-blur border border-[#0db4c7] hover:border-[#0db4c7]/30 text-[#0db4c7] flex flex-col items-center justify-center gap-2 transition"
     >
       {icon}
       <span className="text-sm font-medium">{label}</span>
