@@ -119,7 +119,7 @@ const KnowledgeBaseList = () => {
               await chatAPI.linkIndexToSession(session.id, indexId);
               setCurrentSession(session);
               setShowIndexPicker(false);
-              router.push(`/knowledgebase/${session.id}`);
+              // router.push(`/knowledgebase/${session.id}`);
             }}
           />
         </div>

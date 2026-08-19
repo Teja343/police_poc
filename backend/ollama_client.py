@@ -2,11 +2,18 @@ import requests
 import json
 import os
 from typing import List, Dict, Optional
+from dotenv import load_dotenv
 
 class OllamaClient:
     def __init__(self, base_url: Optional[str] = None):
+        load_dotenv(os.path.join(os.path.dirname(os.path.dirname(__file__)), "docker.env"))
+
         if base_url is None:
             base_url = os.getenv("OLLAMA_HOST", "http://localhost:11434")
+
+        self.base_url = base_url
+        self.api_url = f"{base_url}/api"
+
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
     
